@@ -9,7 +9,7 @@
 # pacote corre em qualquer distro.
 set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$(readlink -f "$0")")"
 export PATH="$HOME/.dotnet:$PATH"
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
