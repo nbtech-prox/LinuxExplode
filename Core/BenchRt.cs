@@ -498,7 +498,7 @@ public static unsafe class BenchRt
             var buildBlas = new AccelerationStructureBuildGeometryInfoKHR
             {
                 SType = StructureType.AccelerationStructureBuildGeometryInfoKhr,
-                Type = AccelerationStructureTypeKHR.AccelerationStructureTypeBottomLevelKhr,
+                Type = AccelerationStructureTypeKHR.BottomLevelKhr,
                 Flags = 0,
                 Mode = BuildAccelerationStructureModeKHR.BuildKhr,
                 GeometryCount = 1,
@@ -517,7 +517,7 @@ public static unsafe class BenchRt
                 Buffer = bufBlasAs,
                 Offset = 0,
                 Size = tamBlas.AccelerationStructureSize,
-                Type = AccelerationStructureTypeKHR.AccelerationStructureTypeBottomLevelKhr
+                Type = AccelerationStructureTypeKHR.BottomLevelKhr
             };
             if (khr.CreateAccelerationStructure(dev, &ciBlas, null, out blasKhr) != Result.Success) return null;
 
@@ -530,12 +530,12 @@ public static unsafe class BenchRt
             Diag($"scratchBlas=0x{scratchBlasAddr:x} tamanho={tamBlas.AccelerationStructureSize} scratchSz={tamBlas.BuildScratchSize} maxPrim={maxPrim}");
 
             // ---- instância + TLAS ----
-            ulong blasAddr = khr.GetAccelerationStructureDeviceAddress(dev,
-                new AccelerationStructureDeviceAddressInfoKHR
-                {
-                    SType = StructureType.AccelerationStructureDeviceAddressInfoKhr,
-                    AccelerationStructure = blasKhr
-                });
+            var addrInfo = new AccelerationStructureDeviceAddressInfoKHR
+            {
+                SType = StructureType.AccelerationStructureDeviceAddressInfoKhr,
+                AccelerationStructure = blasKhr
+            };
+            ulong blasAddr = khr.GetAccelerationStructureDeviceAddress(dev, in addrInfo);
 
             (bufInst, memInst) = CriarBuffer(vk, dev, pd, 64,
                 BufferUsageFlags.StorageBufferBit | BufferUsageFlags.ShaderDeviceAddressBitKhr |
@@ -565,7 +565,7 @@ public static unsafe class BenchRt
             var geoInst = new AccelerationStructureGeometryKHR
             {
                 SType = StructureType.AccelerationStructureGeometryKhr,
-                GeometryType = GeometryTypeKHR.GeometryTypeInstancesKhr,
+                GeometryType = GeometryTypeKHR.InstancesKhr,
                 Flags = GeometryFlagsKHR.OpaqueBitKhr,
                 Geometry = new AccelerationStructureGeometryDataKHR
                 {
@@ -581,7 +581,7 @@ public static unsafe class BenchRt
             var buildTlas = new AccelerationStructureBuildGeometryInfoKHR
             {
                 SType = StructureType.AccelerationStructureBuildGeometryInfoKhr,
-                Type = AccelerationStructureTypeKHR.AccelerationStructureTypeTopLevelKhr,
+                Type = AccelerationStructureTypeKHR.TopLevelKhr,
                 Flags = 0,
                 Mode = BuildAccelerationStructureModeKHR.BuildKhr,
                 GeometryCount = 1,
@@ -600,7 +600,7 @@ public static unsafe class BenchRt
                 Buffer = bufTlasAs,
                 Offset = 0,
                 Size = tamTlas.AccelerationStructureSize,
-                Type = AccelerationStructureTypeKHR.AccelerationStructureTypeTopLevelKhr
+                Type = AccelerationStructureTypeKHR.TopLevelKhr
             };
             if (khr.CreateAccelerationStructure(dev, &ciTlas, null, out tlasKhr) != Result.Success) return null;
 

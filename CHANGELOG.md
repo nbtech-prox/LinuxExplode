@@ -3,6 +3,22 @@
 Formato segundo [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/) e
 [versão semântica](https://semver.org/lang/pt/).
 
+## [0.20.18] — 2026-12-06
+
+### Corrigido
+
+- **Warnings de build no `Core/BenchRt.cs`**: membros obsoletos do Silk.NET.Vulkan (`AccelerationStructureTypeBottomLevelKhr` → `BottomLevelKhr`, `AccelerationStructureTypeTopLevelKhr` → `TopLevelKhr`, `GeometryTypeInstancesKhr` → `InstancesKhr`) e parâmetro `ref readonly` em `GetAccelerationStructureDeviceAddress`. Build passa com 0 warnings e 0 erros.
+
+### Adicionado
+
+- **`global.json`**: pina o .NET SDK 10.0.403 para que o build seja reproduzível sem depender do PATH do anfitrião.
+
+### Verificado
+
+- `dotnet build -c Release`: 0 erros, 0 warnings.
+- `dotnet test tests/LinuxExplode.Tests -c Release`: 130/130 testes passaram.
+- `./empacotar.sh`: Flatpak construído e exportado para repositório OSTree local com sucesso.
+
 ## [0.20.16] — 2026-10-30
 
 ### Corrigido
