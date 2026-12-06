@@ -12,8 +12,7 @@ O guia de utilização, página a página e em linguagem simples, está na **[wi
 
 ## Descarregar e actualizar
 
-Última versão: **[v0.20.16](https://github.com/nbtech-prox/LinuxExplode/releases/latest)** — correcção da
-formatação do total medido e documentação da linha de comandos.
+Última versão: **[v0.20.18](https://github.com/nbtech-prox/LinuxExplode/releases/latest)** — limpeza de warnings de build no Core/BenchRt.cs, global.json a pinar o .NET SDK 10.0.403 e versão da aplicação atualizada para 0.20.18.
 
 ### Pelo gestor de aplicações (recomendado)
 
