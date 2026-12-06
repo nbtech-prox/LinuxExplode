@@ -91,6 +91,11 @@
   </screenshots>
 
   <releases>
+    <release version="0.20.18" date="2026-12-06">
+      <description>
+        <p>Correção de warnings de build no Core/BenchRt.cs: membros obsoletos do Silk.NET.Vulkan substituídos e parâmetro ref readonly corrigido em GetAccelerationStructureDeviceAddress. Build passa com 0 warnings e 0 erros. Adicionado global.json a pinar o .NET SDK 10.0.403. Testes: 130/130 passaram.</p>
+      </description>
+    </release>
     <release version="0.20.16" date="2026-10-30">
       <description>
         <p>Correcção: a linha "total medido" do <code>--cli potencia</code> saía com ponto decimal
