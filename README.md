@@ -7,6 +7,8 @@ em Linux (e empacotada em Flatpak). Toda a informação de hardware é lida dire
 ![estado](https://img.shields.io/badge/estado-funcional-9BE8A8)
 [![CI](https://github.com/nbtech-prox/LinuxExplode/actions/workflows/ci.yml/badge.svg)](https://github.com/nbtech-prox/LinuxExplode/actions/workflows/ci.yml)
 
+> **English version:** see [README.en.md](README.en.md).
+
 O plano de evolução (o que vem a seguir, por versão) está em **[ROADMAP.md](ROADMAP.md)**.
 O guia de utilização, página a página e em linguagem simples, está na **[wiki](../../wiki)**.
 

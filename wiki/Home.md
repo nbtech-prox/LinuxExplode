@@ -8,6 +8,8 @@ Esta wiki explica **como instalar** e **para que serve cada página**, sem admit
 é um "hwmon" ou um "S.M.A.R.T.". Se um termo aparecer e não estiver explicado, procura no
 [Glossário](Glossario).
 
+> **English version:** see [Home.en.md](Home.en.md).
+
 ---
 
 ## Começar por aqui
